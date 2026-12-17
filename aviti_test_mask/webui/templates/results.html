@@ -162,7 +162,8 @@
   function fmtNum(x, digits) {
     if (x == null || x === '') return '—';
     const n = +x;
-    return Number.isFinite(n) ? n.toFixed(digits) : String(x);
+    // A value that is not a number goes into the HTML as escaped text, as in aviti-test-mask (#81).
+    return Number.isFinite(n) ? n.toFixed(digits) : esc(x);
   }
   function fmtDur(s) {
     if (s == null) return '—';
@@ -231,7 +232,7 @@
       const tr = document.createElement('tr');
       if (i === 0) tr.className = 'table-success';
       tr.innerHTML =
-        '<td>' + (i+1) + '</td>' +
+        '<td>' + Number(i + 1) + '</td>' +
         '<td><code>' + esc(r.mask) + '</code></td>' +
         '<td>' + esc(r.lane) + '</td>' +
         '<td class="text-end">' + fmtNum(r.assigned_pct, 2) + '</td>' +
@@ -312,7 +313,7 @@
 
       const rankBadge = i === 0
         ? '<span class="badge bg-success me-2">#1</span>'
-        : '<span class="badge bg-secondary me-2">#' + (i+1) + '</span>';
+        : '<span class="badge bg-secondary me-2">#' + Number(i + 1) + '</span>';
       const scoreBadge = r.score != null
         ? '<span class="badge bg-light text-dark border">Score ' + fmtNum(r.score, 2) + '</span>'
         : '';
@@ -375,7 +376,7 @@
           + '<td>' + esc(L.Lane != null ? L.Lane : '—') + '</td>'
           + '<td class="text-end">' + fmtNum(L.PercentPF, 2) + '</td>'
           + '<td class="text-end">' + fmtNum(L.PercentQ30, 2) + '</td>'
-          + '<td class="text-end">' + (L.NumPolonies != null ? L.NumPolonies : '—') + '</td>'
+          + '<td class="text-end">' + esc(L.NumPolonies != null ? L.NumPolonies : '—') + '</td>'
           + '</tr>';
       });
       html += '</tbody></table>';

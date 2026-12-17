@@ -29,3 +29,8 @@ verdicts:
     path: "aviti_test_mask/webui/tests/test_results_endpoints.py"
     places: 1
     reason: "Test file that uses a fixed path on purpose with no real file at risk"
+  # 2 places, both checked (ai-skills#777): showSuccess at line 20 and showError at line 29.
+  - rule: "botthom.P5.nc-xss-html-built-from-data"
+    path: "aviti_test_mask/webui/static/js/main.js"
+    places: 2
+    reason: "showSuccess has no caller, and the one call of showError gives a fixed text, so no data goes into the HTML. The folder is a frozen snapshot that no host builds."
