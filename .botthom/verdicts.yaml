@@ -1,0 +1,31 @@
+version: 1
+verdicts:
+  - rule: "B108"
+    path: "aviti_test_mask/webui/app.py"
+    places: 1
+    reason: "Session folder default is in a container tmpfs and the AVITI_SESSION_DIR variable can change it"
+  # 8 places (lines 241, 268, 311, 316, 333, 348, 355, 422), all checked on 2026-12-17.
+  - rule: "B608"
+    path: "aviti_test_mask/webui/services/db.py"
+    places: 8
+    reason: "Column names come from fixed lists in the code (JobRecord fields, column whitelists, a fixed ORDER BY set) and the values go in as named parameters"
+  - rule: "B608"
+    path: "aviti_test_mask/webui/services/users_dao.py"
+    places: 1
+    reason: "Column names are checked against the _USER_UPDATABLE whitelist and the values go in as named parameters"
+  - rule: "B108"
+    path: "aviti_test_mask/webui/tests/test_db.py"
+    places: 1
+    reason: "Test file that uses a fixed path on purpose with no real file at risk"
+  - rule: "B108"
+    path: "aviti_test_mask/webui/tests/test_job_lifecycle.py"
+    places: 1
+    reason: "Test file that uses a fixed path on purpose with no real file at risk"
+  - rule: "B108"
+    path: "aviti_test_mask/webui/tests/test_persist_mask_results.py"
+    places: 1
+    reason: "Test file that uses a fixed path on purpose with no real file at risk"
+  - rule: "B108"
+    path: "aviti_test_mask/webui/tests/test_results_endpoints.py"
+    places: 1
+    reason: "Test file that uses a fixed path on purpose with no real file at risk"
