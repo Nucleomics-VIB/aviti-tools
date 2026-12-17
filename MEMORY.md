@@ -3,8 +3,8 @@
 ## Now / Next
 
 - Issue Pilot Work session runs on Nucleomics-VIB/aviti-tools#6: another session does not continue it.
-  Branch `splaisan/6-bot-thom-code-risks-fix-2-real-findings`. Plan approved 2026-12-17:
-  fix SC2045 (`aviti2fastp.sh`) and SC2157 (`bases2fastq_docker.sh`), add
-  `.botthom/verdicts.yaml` (7 lines, all 14 bandit places checked), add
-  `tests/shell_fixes.sh`, open the pull request, open the after-merge issue in
-  ai-skills and the conda exit bug issue here. Test: `/opt/local/bin/bash tests/shell_fixes.sh`.
+  Status: done when PR #8 is merged (SC2045 and SC2157 fixed, `.botthom/verdicts.yaml`
+  with 7 lines, `tests/shell_fixes.sh`). Steps after the merge: Nucleomics-VIB/ai-skills#778
+  (check the next Bot'Thom Repo scan of the 4 repos of the Batch plan).
+  Test: `bash tests/shell_fixes.sh` gives `RESULT PASS`.
+- Open, not started: #7 (`aviti2fastp.sh` does not stop when the conda env is missing).
