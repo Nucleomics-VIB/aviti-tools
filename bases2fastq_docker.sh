@@ -6,9 +6,10 @@
 # run from docker as uid:gid to avoid output folder being owned by root
 #
 # Stéphane Plaisance - VIB-NC January-17-2023 v1.0
+# v1.03 2026-12-17: the RunUploaded.json check now works (#6)
 # visit our Git: https://github.com/Nucleomics-VIB
 
-version="1.02, 2023_01_25"
+version="1.03, 2026_12_17"
 
 usage='# Usage: bases2fastq_docker.sh
 # -i <path to run folder (in the current path)> 
@@ -61,7 +62,7 @@ if [ ! -d "${runfolder}" ]; then
 fi
 
 # check if run folder is complete and contains RunUploaded.json
-if [ -z "${runfolder}/RunUploaded.json" ]; then
+if [ ! -e "${runfolder}/RunUploaded.json" ]; then
     echo "# the run folder does not contain 'RunUploaded.json'"
     echo "# it might not be fully transferred, please check"
     exit 1

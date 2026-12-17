@@ -4,11 +4,11 @@
 # Description: This script processes Aviti paired FASTQ files using fastp
 # The first argument is the common suffix of all R1 files (eg. _R1_001.fastq.gz)
 # The second argument is a prefix to add to the output files
-# The code processes all pairs based on the files found with ls and the suffix
+# The code processes all pairs based on the files that match the suffix
 # Filtered paired reads are written to a subfolder 'filtered_reads'
 # REM: orphan single reads are not saved using this script but can be added (see manpage) 
-# Version: 1.1
-# Date: 2025-01-27
+# Version: 1.2
+# Date: 2026-12-17 (glob loop instead of ls, #6)
 # Author: SP@NC (+AI)
 
 # Check if two arguments are provided
@@ -37,7 +37,10 @@ mkdir -p filtered_reads
 nth=4
 
 # Process files for each pair
-for r1 in $(ls *${read_pattern}); do
+for r1 in *${read_pattern}; do
+    # Skip the unmatched pattern itself when no file matches
+    [ -e "${r1}" ] || continue
+
     # Extract minimal sample name string
     pfx=${r1%${read_pattern}}
     
