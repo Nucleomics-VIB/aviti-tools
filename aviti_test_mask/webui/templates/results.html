@@ -162,7 +162,8 @@
   function fmtNum(x, digits) {
     if (x == null || x === '') return '—';
     const n = +x;
-    return Number.isFinite(n) ? n.toFixed(digits) : String(x);
+    // A value that is not a number goes into the HTML as escaped text, as in aviti-test-mask (#81).
+    return Number.isFinite(n) ? n.toFixed(digits) : esc(x);
   }
   function fmtDur(s) {
     if (s == null) return '—';
